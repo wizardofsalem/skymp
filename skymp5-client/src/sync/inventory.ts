@@ -312,6 +312,20 @@ export const getInventory = (refr: ObjectReference): Inventory => {
   );
 };
 
+export const getFavouriteItems = (refr: ObjectReference): Array<number> => {
+  const inv = getInventory(refr);
+  const favouriteItems = new Array<number>();
+  for (const entry of inv.entries) {
+    const form = Game.getFormEx(entry.baseId);
+
+    if (form && Game.isObjectFavorited(form)) {
+
+      favouriteItems.push(entry.baseId);
+    }
+  }
+  return favouriteItems;
+};
+
 const basesReset = (): Set<number> => {
   if (storage["basesResetExists"] !== true) {
     storage["basesResetExists"] = true;
@@ -454,6 +468,7 @@ export const applyInventory = (
       }
     }
   });
+
 
   return res;
 };
