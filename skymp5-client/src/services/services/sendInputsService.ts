@@ -8,10 +8,10 @@ import { getMovement } from "../../sync/movementGet";
 import * as worldViewMisc from "../../view/worldViewMisc";
 
 import { Animation, AnimationSource } from "../../sync/animation";
-import { Actor, EquipEvent, FormType } from "skyrimPlatform";
+import { Actor, EquipEvent, FormType, writeLogs } from "skyrimPlatform";
 import { getAppearance } from "../../sync/appearance";
 import { ActorValues, getActorValues } from "../../sync/actorvalues";
-import { getEquipment } from "../../sync/equipment";
+import { Equipment, getEquipment } from "../../sync/equipment";
 import { nextHostAttempt } from "../../view/hostAttempts";
 import { SkympClient } from "./skympClient";
 import { MessageWithRefrId } from "../events/sendMessageWithRefrIdEvent";
@@ -34,6 +34,8 @@ export class SendInputsService extends ClientListener {
         this.controller.on("equip", (e) => this.onEquip(e));
         this.controller.on("unequip", (e) => this.onUnequip(e));
         this.controller.on("loadGame", () => this.onLoadGame());
+
+        this.controller.emitter.on("favouriteItemsChangedEvent", () => this.onFavouriteItemsChanged());
     }
 
     private onUpdate() {
@@ -88,6 +90,10 @@ export class SendInputsService extends ClientListener {
         // Currently only armor is equipped after relogging (see remoteServer.ts)
         // This hack forces sending /equipment without weapons/ back to the server
         this.sp.Utility.wait(3).then(() => (this.equipmentChanged = true));
+    }
+
+    private onFavouriteItemsChanged() {
+        this.equipmentChanged = true;
     }
 
     private sendInputs() {

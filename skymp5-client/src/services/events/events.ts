@@ -55,7 +55,6 @@ type EventTypes = {
     'connectionDenied': [ConnectionDenied],
     'connectionAccepted': [ConnectionAccepted],
     'connectionDisconnect': [ConnectionDisconnect],
-
     'updateMovementMessage': [ConnectionMessage<UpdateMovementMessage>],
     'updateAnimationMessage': [ConnectionMessage<UpdateAnimationMessage>],
     'updateEquipmentMessage': [ConnectionMessage<UpdateEquipmentMessage>],
@@ -86,6 +85,7 @@ type EventTypes = {
     'newLocalLagValueCalculated': [NewLocalLagValueCalculatedEvent],
     'queryBlockSetInventoryEvent': [QueryBlockSetInventoryEvent],
     'queryKeyCodeBindings': [QueryKeyCodeBindings],
+    'favouriteItemsChangedEvent': [],
     'nicknameCreate': [NicknameCreateEvent],
     'nicknameDestroy': [NicknameDestroyEvent]
 }
