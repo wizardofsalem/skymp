@@ -7,6 +7,7 @@ import { SkympClient } from "./services/services/skympClient";
 
 import * as sp from "skyrimPlatform";
 
+import { FavouriteItemService } from "./services/services/favouriteItemService";
 import { BlockPapyrusEventsService } from './services/services/blockPapyrusEventsService';
 import { EnforceLimitationsService } from './services/services/enforceLimitationsService';
 import { LoadGameService } from './services/services/loadGameService';
@@ -68,6 +69,7 @@ const main = () => {
     const controller = SpApiInteractor.getControllerInstance();
 
     const listeners = [
+      new FavouriteItemService(sp, controller),
       new BlockPapyrusEventsService(sp, controller),
       new LoadGameService(sp, controller),
       new SinglePlayerService(sp, controller),
