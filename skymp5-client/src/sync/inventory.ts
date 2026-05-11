@@ -13,6 +13,7 @@ import {
   ExtraSoul,
   ExtraTextDisplayData,
   ExtraCharge,
+  ExtraHotkey,
   Enchantment,
   Potion,
   Actor,
@@ -35,6 +36,7 @@ export interface Extra {
   poisonCount?: number;
   worn?: boolean;
   wornLeft?: boolean;
+  hotkey?: number;
 }
 
 export interface BasicEntry {
@@ -113,7 +115,7 @@ const namesEqual = (a: Entry, b: Entry): boolean => {
   return false;
 };
 
-const extrasEqual = (a: Entry, b: Entry, ignoreWorn = false) => {
+const extrasEqual = (a: Entry, b: Entry, ignoreWorn = false, ignoreHotkey = false) => {
   return (
     a.health === b.health &&
     a.enchantmentId === b.enchantmentId &&
@@ -124,6 +126,7 @@ const extrasEqual = (a: Entry, b: Entry, ignoreWorn = false) => {
     a.soul === b.soul &&
     a.poisonId === b.poisonId &&
     a.poisonCount === b.poisonCount &&
+    (ignoreHotkey || a.hotkey === b.hotkey) &&
     ((!!a.worn === !!b.worn && !!a.wornLeft === !!b.wornLeft) || ignoreWorn)
   );
 };
@@ -185,6 +188,9 @@ const extractExtraData = (
       case "WornLeft":
         out.wornLeft = true;
         break;
+      case "Hotkey":
+        out.hotkey = (extra as ExtraHotkey).hotkey;
+        break;
     }
   });
 };
@@ -209,15 +215,20 @@ const getExtraContainerChangesAsInventory = (
   const entries = new Array<Entry>();
 
   (extraContainerChanges || []).forEach((changesEntry) => {
+    const hotkey = (changesEntry.extendDataList || []).flatMap((extraList) => extraList || [])
+      .find((extra) => extra.type === "Hotkey") as ExtraHotkey | undefined;
+
     const entry: Entry = {
       baseId: changesEntry.baseId,
       count: changesEntry.countDelta,
+      hotkey: hotkey?.hotkey,
     };
 
     (changesEntry.extendDataList || []).forEach((extraList) => {
       const e: Entry = {
         baseId: entry.baseId,
         count: 1,
+        hotkey: entry.hotkey,
       };
       extractExtraData(refr, extraList, e);
       entries.push(e);
@@ -283,14 +294,15 @@ export const removeSimpleItemsAsManyAsPossible = (
 export const getDiff = (
   lhs: Inventory,
   rhs: Inventory,
-  ignoreWorn: boolean
+  ignoreWorn: boolean,
+  ignoreHotkey: boolean
 ): Inventory => {
   const lhsCopy: Inventory = JSON.parse(JSON.stringify(lhs));
   const rhsCopy: Inventory = JSON.parse(JSON.stringify(rhs));
 
   rhsCopy.entries.forEach((e) => {
     const sameFromLeft = lhsCopy.entries.find(
-      (x) => x.baseId === e.baseId && extrasEqual(x, e, ignoreWorn)
+      (x) => x.baseId === e.baseId && extrasEqual(x, e, ignoreWorn, ignoreHotkey)
     );
     if (sameFromLeft) {
       sameFromLeft.count -= e.count;
@@ -349,10 +361,11 @@ export const applyInventory = (
   refr: ObjectReference,
   newInventory: Inventory,
   enableCrashProtection: boolean,
-  ignoreWorn = false
+  ignoreWorn = false,
+  ignoreHotkey = false
 ): boolean => {
   resetBase(refr);
-  const diff = getDiff(newInventory, getInventory(refr), ignoreWorn).entries;
+  const diff = getDiff(newInventory, getInventory(refr), ignoreWorn, ignoreHotkey).entries;
 
   let res = true;
 

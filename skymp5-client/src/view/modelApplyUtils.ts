@@ -7,7 +7,7 @@ import { SetNodeScaleEntry, SetNodeTextureSetEntry } from "src/services/messages
 // For objects from master files used directly from remoteServer.ts
 export class ModelApplyUtils {
   static applyModelInventory(refr: ObjectReference, inventory: Inventory) {
-    applyInventory(refr, inventory, false, true);
+    applyInventory(refr, inventory, false, true, true);
   }
 
   static applyModelIsOpen(refr: ObjectReference, isOpen: boolean) {

@@ -37,7 +37,7 @@ export class ContainersService extends ClientListener {
                     // For some reason excess diff is produced when 'ignoreWorn = true'
                     // I thought that it would be vice versa but that's how it works
                     const ignoreWorn = false;
-                    const diff = getDiff(lastInvService.lastInv, newInv, ignoreWorn);
+                    const diff = getDiff(lastInvService.lastInv, newInv, ignoreWorn, false);
 
                     printConsole('diff:');
                     for (let i = 0; i < diff.entries.length; ++i) {

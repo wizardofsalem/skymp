@@ -85,7 +85,7 @@ on('update', () => {
     pcInvLastApply = Date.now();
     const pcInv = getPcInventory();
     if (pcInv) {
-      applyInventory(Game.getPlayer()!, pcInv, false, true);
+      applyInventory(Game.getPlayer()!, pcInv, false, true, true);
     }
   }
 });
