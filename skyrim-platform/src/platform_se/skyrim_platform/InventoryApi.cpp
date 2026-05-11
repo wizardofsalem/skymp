@@ -83,6 +83,14 @@ Napi::Value ToJsValue(Napi::Env env, RE::ExtraWornLeft& extra)
   return res;
 }
 
+Napi::Value ToJsValue(Napi::Env env, RE::ExtraHotkey& extra)
+{
+  auto res = Napi::Object::New(env);
+  res.Set("hotkey", Napi::Number::New(env, extra.hotkey.underlying()));
+  res.Set("type", Napi::String::New(env, "Hotkey"));
+  return res;
+}
+
 Napi::Value ToJsValue(Napi::Env env, RE::BSExtraData* extraData)
 {
   /**
@@ -111,6 +119,8 @@ Napi::Value ToJsValue(Napi::Env env, RE::BSExtraData* extraData)
       case RE::ExtraDataType::kWornLeft:
         return ToJsValue(env,
                          *reinterpret_cast<RE::ExtraWornLeft*>(extraData));
+      case RE::ExtraDataType::kHotkey:
+        return ToJsValue(env, *reinterpret_cast<RE::ExtraHotkey*>(extraData));
     }
   }
   return env.Undefined();
