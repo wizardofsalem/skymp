@@ -44,7 +44,8 @@ public:
         .Serialize("poisonId", poisonId)
         .Serialize("poisonCount", poisonCount)
         .Serialize("worn", worn_)
-        .Serialize("wornLeft", wornLeft);
+        .Serialize("wornLeft", wornLeft)
+        .Serialize("hotkey", hotkey);
     }
 
     std::optional<float> health;
@@ -58,6 +59,7 @@ public:
     std::optional<uint32_t> poisonCount;
     std::optional<bool> worn_;
     std::optional<bool> wornLeft;
+    std::optional<uint8_t> hotkey;
   };
 
   class Entry : public ExtraData
